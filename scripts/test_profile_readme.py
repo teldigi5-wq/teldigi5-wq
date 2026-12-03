@@ -30,7 +30,7 @@ class ProfileReadmeTests(unittest.TestCase):
             "SLIIT", "Open to", "Currently Building", "Engineering Evidence",
             "Technical Toolkit", "GitHub Activity",
             "https://poojana-portfolio.vercel.app/",
-            "https://www.linkedin.com/in/poojana-kaveesh-3048b8387",
+            "https://www.linkedin.com/in/poojana-kaveesh-sellahewa-3048b8387/",
             "mailto:teldigi5@gmail.com",
         ):
             with self.subTest(token=token):
@@ -41,21 +41,27 @@ class ProfileReadmeTests(unittest.TestCase):
         end = self.readme.index("### A closer look", start)
         shortlist = self.readme[start:end]
         for project in (
-            "aetheris-platform", "sentinel-security-platform", "averis-ai",
+            "reliefmesh", "aetheris-platform", "sentinel-security-platform", "averis-ai",
             "finalforge", "floodguard-whatsapp-bot", "wayfarer-world-travel",
             "aetheris-ai-runtime",
         ):
             with self.subTest(project=project):
                 self.assertIn("https://github.com/teldigi5-wq/" + project, shortlist)
 
-    def test_recruiter_first_page_reveals_three_distinct_flagships(self):
+    def test_featured_projects_link_to_implementation_or_tests(self):
         selected = self.readme.split("### Featured engineering projects", 1)[1].split("### Other projects worth inspecting", 1)[0]
-        names = ("aetheris-platform", "floodguard-whatsapp-bot", "averis-ai")
+        names = ("reliefmesh", "aetheris-platform", "floodguard-whatsapp-bot", "averis-ai")
         positions = [selected.index("https://github.com/teldigi5-wq/" + name) for name in names]
         self.assertEqual(positions, sorted(positions))
-        for label in ("Problem:", "Built:", "Evidence:", "validation pending", "currently offline", "Beta"):
-            with self.subTest(label=label):
-                self.assertIn(label, selected)
+        for path in (
+            "reliefmesh/blob/main/tests/e2e/core-workflow.spec.ts",
+            "aetheris-platform/blob/main/docs/architecture-decisions.md",
+            "floodguard-whatsapp-bot/blob/main/docs/OFFLINE_COMMAND_CENTER.md",
+            "averis-ai/blob/main/services/api/tests/test_similarity.py",
+        ):
+            with self.subTest(path=path):
+                self.assertIn("https://github.com/teldigi5-wq/" + path, selected)
+        self.assertIn("Beta", selected)
         self.assertIn("### Other projects worth inspecting", self.readme)
         # Preserve the existing animated banners, icon rows and scheduled SVG statistics.
         self.assertIn("assets/poojana-systems-3d-animated.svg", self.readme)
@@ -64,11 +70,18 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("profile-summary-card-output/github_dark/3-stats.svg", self.readme)
 
     def test_presentation_does_not_claim_maturity_not_earned(self):
+        self.assertIn("Guardian device feed uses simulated events", self.readme)
         self.assertIn("Pre-production", self.readme)
-        self.assertIn("currently offline", self.readme)
-        self.assertIn("not plagiarism", self.readme.lower())
+        self.assertIn("last reported offline", self.readme)
+        self.assertIn("matching passages for human review", self.readme)
         self.assertIn("Physical-machine validation remains pending", self.readme)
-        self.assertIn("no confirmed booking inventory", self.readme)
+        self.assertIn("indicative flight and hotel prices", self.readme)
+
+    def test_selected_contributions_link_to_upstream_pull_requests(self):
+        section = self.readme.split("## ✅ Engineering Evidence", 1)[1].split("## 🧰 Technical Toolkit", 1)[0]
+        for repo, number in (("apache/wicket", 1975), ("oscarbol09/jvm-mcp", 314), ("desplega-ai/agent-fs", 258)):
+            with self.subTest(repo=repo):
+                self.assertIn(f"https://github.com/{repo}/pull/{number}", section)
 
     def test_animated_vector_banner_is_local_and_bounded(self):
         banner = ROOT / "assets/poojana-systems-3d-animated.svg"
