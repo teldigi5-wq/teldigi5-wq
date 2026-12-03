@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Annotate the upstream GitHub summary SVGs without changing their design.
+"""Annotate the upstream GitHub summary SVGs and refresh the README activity line.
 
 Percentages are calculated from the actual donut arc geometry, so they use
 the same top-five denominator as the provider's chart. No invented metrics.
@@ -12,10 +12,14 @@ from html import escape
 from math import atan2, pi
 from pathlib import Path
 import re
+from xml.etree import ElementTree as ET
 
 CARD_DIR = Path("profile-summary-card-output/github_dark")
 LANGUAGE_CARD = CARD_DIR / "1-repos-per-language.svg"
 PROFILE_CARD = CARD_DIR / "0-profile-details.svg"
+STATS_CARD = CARD_DIR / "3-stats.svg"
+SUMMARY_START = "<!-- github-activity:start -->"
+SUMMARY_END = "<!-- github-activity:end -->"
 
 LEGEND = re.compile(
     r'<text x="16\.8" y="(?P<y>[0-9.]+)" class="gpsc-item"[^>]*>(?P<name>[^<]+)</text>'
@@ -100,6 +104,45 @@ def annotate_profile(svg: str, updated_at: datetime) -> str:
     return svg.replace(CAPTION, CAPTION + refresh_text, 1)
 
 
+def update_readme_activity(readme: str, stats_svg: str) -> str:
+    """Copy the provider's displayed counts into the delimited Markdown line."""
+    metrics = {
+        "Total Commits:": ("commit", "commits"),
+        "Total PRs:": ("pull request", "pull requests"),
+        "Total Stars:": ("star earned", "stars earned"),
+    }
+    ns = "{http://www.w3.org/2000/svg}"
+    counts: dict[str, str] = {}
+    # The upstream SVG places the label and value at the same y in one group.
+    for group in ET.fromstring(stats_svg).iter(ns + "g"):
+        rows: dict[str, list[str]] = {}
+        for item in group.findall(ns + "text"):
+            if "y" in item.attrib:
+                rows.setdefault(item.attrib["y"], []).append("".join(item.itertext()).strip())
+        for cells in rows.values():
+            if len(cells) == 2 and cells[0] in metrics:
+                label, value = cells
+                if label in counts or not re.fullmatch(r"\d+(?:,\d{3})*(?:\.\d+)?[kKmMbB]?", value):
+                    raise ValueError(f"Invalid or repeated activity metric: {label}")
+                counts[label] = value
+    if counts.keys() != metrics.keys():
+        raise ValueError("Missing activity metrics in the generated stats card")
+
+    if readme.count(SUMMARY_START) != 1 or readme.count(SUMMARY_END) != 1:
+        raise ValueError("Expected one activity summary in README.md")
+    before, _, rest = readme.partition(SUMMARY_START)
+    _, end, after = rest.partition(SUMMARY_END)
+    if not end:
+        raise ValueError("Activity summary markers are out of order")
+    parts = []
+    for key, (singular, plural) in metrics.items():
+        value = counts[key]
+        label = singular if value == "1" else plural
+        parts.append(f"**{value}** {label}")
+    summary = " · ".join(parts)
+    return f"{before}{SUMMARY_START}\n{summary}\n{SUMMARY_END}{after}"
+
+
 def self_test() -> None:
     example = (
         '<svg xmlns="http://www.w3.org/2000/svg">'
@@ -127,15 +170,20 @@ def main() -> None:
         print("Profile card enhancement tests passed")
         return
 
-    # Compute and validate both before writing either card.
+    # Compute and validate all outputs before changing any files.
     language_svg = LANGUAGE_CARD.read_text(encoding="utf-8")
     profile_svg = PROFILE_CARD.read_text(encoding="utf-8")
+    readme = Path("README.md")
     new_language_svg = annotate_languages(language_svg)
     new_profile_svg = annotate_profile(profile_svg, datetime.now(timezone.utc))
+    new_readme = update_readme_activity(
+        readme.read_text(encoding="utf-8"), STATS_CARD.read_text(encoding="utf-8")
+    )
 
     LANGUAGE_CARD.write_text(new_language_svg, encoding="utf-8")
     PROFILE_CARD.write_text(new_profile_svg, encoding="utf-8")
-    print("Updated top-five language percentages and contribution refresh date")
+    readme.write_text(new_readme, encoding="utf-8")
+    print("Updated activity summary, language percentages and contribution refresh date")
 
 
 if __name__ == "__main__":

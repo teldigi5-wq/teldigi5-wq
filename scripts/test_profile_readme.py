@@ -2,11 +2,17 @@
 
 Only Python's standard library is used; no access token or network calls required.
 """
+from hashlib import sha256
 from pathlib import Path
 import re
 import unittest
 from urllib.parse import urlparse
 from xml.etree import ElementTree as ET
+
+if __package__:
+    from .enhance_activity_cards import SUMMARY_END, SUMMARY_START, update_readme_activity
+else:
+    from enhance_activity_cards import SUMMARY_END, SUMMARY_START, update_readme_activity
 
 ROOT = Path(__file__).resolve().parents[1]
 README = ROOT / "README.md"
@@ -27,7 +33,7 @@ class ProfileReadmeTests(unittest.TestCase):
         cls.flagships = projects.partition("\n## ")[0]
 
     def test_profile_is_a_profile_readme(self):
-        self.assertIn("POOJANA", (ROOT / BRAND_ASSETS[0]).read_text(encoding="utf-8"))
+        self.assertIn("Poojana Kaveesh Sellahewa", self.readme)
         for token in (
             "SLIIT", "Open to", "## Flagship projects",
             "## Selected open-source contributions", "## Technical toolkit",
@@ -76,10 +82,18 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertNotIn("<script", data.lower())
         self.assertNotIn("<foreignObject", data)
         self.assertIn("prefers-reduced-motion", data)
-        self.assertIn("assets/poojana-systems-3d-animated.svg?v=", self.readme)
+        version = sha256(banner.read_bytes()).hexdigest()[:12]
+        self.assertIn(f"assets/poojana-systems-3d-animated.svg?v={version}", self.readme)
         self.assertNotIn('src="' + RAW + 'assets/poojana-cinematic-hero.webp', self.readme)
         root = ET.fromstring(data)
         self.assertTrue(root.tag.endswith("svg"))
+        ns = "{http://www.w3.org/2000/svg}"
+        self.assertIn("Poojana Kaveesh Sellahewa", root.findtext(ns + "title"))
+        self.assertTrue(root.findtext(ns + "desc"))
+        for node in root.iter():
+            for attribute, value in node.attrib.items():
+                if attribute.rsplit("}", 1)[-1] == "href":
+                    self.assertTrue(value.startswith("#"), "Banner resources must be self-contained")
 
     def test_supporting_projects_are_linked_after_the_flagships(self):
         supporting = self.readme.partition("**Supporting projects**")[2].splitlines()
@@ -105,35 +119,42 @@ class ProfileReadmeTests(unittest.TestCase):
 
     def test_every_local_image_exists_and_has_alt(self):
         images = re.findall(r"<img\b[^>]*>", self.readme, flags=re.I)
-        self.assertGreaterEqual(len(images), 7)
+        self.assertTrue(images)
         for tag in images:
             with self.subTest(tag=tag[:100]):
                 src = re.search(r'\bsrc="([^"]+)"', tag)
                 alt = re.search(r'\balt="([^"]+)"', tag)
                 self.assertIsNotNone(src)
                 self.assertIsNotNone(alt)
+                self.assertTrue(alt.group(1).strip())
                 url = urlparse(src.group(1))
                 self.assertEqual(url.scheme, "https")
                 if src.group(1).startswith(RAW):
                     local_path = url.path.split("/main/", 1)[-1]
                     self.assertTrue((ROOT / local_path).is_file(), local_path)
 
-    def test_original_skill_icons_and_focus_strip_are_restored(self):
-        self.assertNotIn("assets/technical-toolkit.svg", self.readme)
-        self.assertIn("Original animated engineering practice strip", self.readme)
-        self.assertIn("## Technical toolkit", self.readme)
-        icon_groups = (
-            "java,spring,python,fastapi,postgres,redis,rabbitmq,docker,kubernetes,linux",
-            "nextjs,react,ts,js,nodejs,electron,flutter,dart,html,css",
-            "aws,firebase,supabase,git,github,arduino,vite",
-        )
-        for icons in icon_groups:
-            with self.subTest(icons=icons):
-                self.assertIn("https://skillicons.dev/icons?i=" + icons, self.readme)
-        strip = (ROOT / "assets/engineering-pulse.svg").read_text(encoding="utf-8")
-        for area in ("BACKEND", "DISTRIBUTED", "CLOUD", "OBSERVABILITY", "IOT", "AI DIRECTION"):
-            with self.subTest(area=area):
-                self.assertIn(area, strip)
+    def test_toolkit_and_activity_are_readable_without_images(self):
+        toolkit = self.readme.split("## Technical toolkit\n", 1)[1]
+        tools, activity = toolkit.split("## GitHub activity\n", 1)
+        self.assertIn("| Area | Tools |", tools)
+        self.assertNotRegex(toolkit, r"<img\b|<picture\b|!\[")
+        stats = (ROOT / "profile-summary-card-output/github_dark/3-stats.svg").read_text(encoding="utf-8")
+        self.assertEqual(update_readme_activity(self.readme, stats), self.readme)
+        self.assertLess(activity.index(SUMMARY_END), activity.index("<details>"))
+
+    def test_activity_refresh_matches_rows_by_label_and_preserves_the_rest_of_the_document(self):
+        stats = """<svg xmlns="http://www.w3.org/2000/svg"><g>
+            <text y="30">Total Stars:</text><text y="10">Total Commits:</text><text y="20">Total PRs:</text>
+            <text y="10">3.5k</text><text y="20">1</text><text y="30">12</text>
+        </g></svg>"""
+        page = f"Original prose\n{SUMMARY_START}\nOld metrics\n{SUMMARY_END}\nOriginal links\n"
+        result = update_readme_activity(page, stats)
+        self.assertEqual(result, page.replace("Old metrics", "**3.5k** commits · **1** pull request · **12** stars earned"))
+        self.assertEqual(update_readme_activity(result, stats), result)
+        with self.assertRaises(ValueError):
+            update_readme_activity(page, stats.replace("Total Stars:", "Unknown:"))
+        with self.assertRaises(ValueError):
+            update_readme_activity(page + SUMMARY_START, stats)
 
     def test_snake_generator_is_pinned_and_not_pr_writable(self):
         workflow = (ROOT / ".github/workflows/contribution-snake.yml").read_text(encoding="utf-8")
@@ -150,6 +171,7 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("github-contribution-grid-snake.svg", workflow)
 
     def test_generated_chart_urls_are_cache_versioned(self):
+        details = self.readme.split("<summary>View activity charts</summary>", 1)[1].split("</details>", 1)[0]
         for name in CHARTS:
             pattern = re.compile(
                 re.escape(RAW + "profile-summary-card-output/github_dark/" + name)
@@ -157,23 +179,12 @@ class ProfileReadmeTests(unittest.TestCase):
             )
             with self.subTest(chart=name):
                 self.assertEqual(len(pattern.findall(self.readme)), 1)
-        self.assertIn("actions/workflows/profile-activity.yml", self.readme)
-
-    def test_contribution_snake_links_are_real_dark_light_output_assets(self):
-        section = self.readme.partition("<summary>Development tools and GitHub activity</summary>")[2]
-        section = section.partition("</details>")[0]
-        output = "https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/"
-        self.assertIn("<picture>", section)
-        self.assertIn('media="(prefers-color-scheme: dark)"', section)
-        self.assertIn('media="(prefers-color-scheme: light)"', section)
-        for filename in ("github-contribution-grid-snake-dark.svg", "github-contribution-grid-snake.svg"):
-            self.assertIn(output + filename, section)
-        self.assertIn('alt="Animated snake moving through the actual public GitHub contribution graph', section)
-        self.assertIn("actions/workflows/contribution-snake.yml", section)
-        self.assertIn("profile-summary-card-output/github_dark/3-stats.svg", section)
-        self.assertIn("assets/poojana-systems-3d-animated.svg", self.readme)
-        self.assertIn("assets/engineering-pulse.svg", self.readme)
-        self.assertIn("skillicons.dev/icons?", self.readme)
+                self.assertRegex(details, r"\[[^\]]+\]\(" + pattern.pattern + r"\)")
+        self.assertIn(
+            "[Contribution animation](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/"
+            "github-contribution-grid-snake-dark.svg)",
+            details,
+        )
 
     def test_no_obvious_placeholder_links(self):
         self.assertNotIn("]()", self.readme)

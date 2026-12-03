@@ -1,10 +1,6 @@
-<img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/poojana-systems-3d-animated.svg?v=fb92df8caae9" alt="Poojana Kaveesh, backend and platform engineering" />
+# <img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/poojana-systems-3d-animated.svg?v=52a646d7acf8" alt="Poojana Kaveesh Sellahewa — Backend and platform engineering" />
 
-# Poojana Kaveesh Sellahewa
-
-**Backend and platform engineering** · Sri Lanka
-
-I’m pursuing a BSc (Hons) in Information Technology at SLIIT. I build distributed services in Java and TypeScript, with a focus on how they manage identity, exchange events and trace a request across service boundaries.
+I’m pursuing a BSc (Hons) in Information Technology at SLIIT in Sri Lanka. I build distributed services in Java and TypeScript, with a focus on how they manage identity, exchange events and trace a request across service boundaries.
 
 Open to remote backend and platform engineering roles, including internships and contract work.
 
@@ -48,28 +44,18 @@ A Playwright test follows one report from submission to closure across all three
 | Web applications | Next.js, React, Prisma |
 | Testing and delivery | JUnit, Vitest, Playwright, Docker, GitHub Actions |
 
+## GitHub activity
+
+<!-- github-activity:start -->
+**3.3k** commits · **1.3k** pull requests · **13** stars earned
+<!-- github-activity:end -->
+
 <details>
-<summary>Development tools and GitHub activity</summary>
+<summary>View activity charts</summary>
 
-<img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/engineering-pulse.svg?v=efb9ac2eb8a1" alt="Original animated engineering practice strip showing Backend, Distributed Systems, Cloud, Observability, IoT and AI" />
-
-<img src="https://skillicons.dev/icons?i=java,spring,python,fastapi,postgres,redis,rabbitmq,docker,kubernetes,linux&theme=dark" alt="Java, Spring, Python, FastAPI, PostgreSQL, Redis, RabbitMQ, Docker, Kubernetes and Linux" />
-
-<img src="https://skillicons.dev/icons?i=nextjs,react,ts,js,nodejs,electron,flutter,dart,html,css&theme=dark" alt="Next.js, React, TypeScript, JavaScript, Node.js, Electron, Flutter, Dart, HTML and CSS" />
-
-<img src="https://skillicons.dev/icons?i=aws,firebase,supabase,git,github,arduino,vite&theme=dark" alt="AWS, Firebase, Supabase, Git, GitHub, Arduino and Vite" />
-
-<img width="49%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/3-stats.svg?v=53ae06d46fbd" alt="Automatically generated GitHub activity statistics" />
-<img width="49%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/1-repos-per-language.svg?v=6a9ae3742029" alt="Top repository languages in the generated GitHub statistics card" />
-
-<img width="99%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=33148f531577" alt="Generated GitHub contribution history and account details" />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/github-contribution-grid-snake-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/github-contribution-grid-snake.svg" />
-  <img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/github-contribution-grid-snake-dark.svg" alt="Animated snake moving through the actual public GitHub contribution graph for teldigi5-wq" />
-</picture>
-
-[Activity card workflow](https://github.com/teldigi5-wq/teldigi5-wq/actions/workflows/profile-activity.yml) · [Contribution graph workflow](https://github.com/teldigi5-wq/teldigi5-wq/actions/workflows/contribution-snake.yml)
+- [Contribution history](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=33148f531577)
+- [Languages by repository](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/1-repos-per-language.svg?v=6a9ae3742029)
+- [Full statistics](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/3-stats.svg?v=53ae06d46fbd)
+- [Contribution animation](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/github-contribution-grid-snake-dark.svg)
 
 </details>
