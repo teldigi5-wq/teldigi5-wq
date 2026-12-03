@@ -2,6 +2,7 @@
 
 Only Python's standard library is used; no access token or network calls required.
 """
+from base64 import b64decode
 from hashlib import sha256
 from pathlib import Path
 import re
@@ -31,6 +32,9 @@ class ProfileReadmeTests(unittest.TestCase):
         cls.readme = README.read_text(encoding="utf-8")
         projects = cls.readme.partition("\n## Flagship projects\n")[2]
         cls.flagships = projects.partition("\n## ")[0]
+        activity = cls.readme.partition("\n## GitHub activity\n")[2].partition("\n## ")[0]
+        chart_markup = activity.partition(SUMMARY_END)[2]
+        cls.charts = ET.fromstring(f"<section>{chart_markup}</section>")
 
     def test_profile_is_a_profile_readme(self):
         self.assertIn("Poojana Kaveesh Sellahewa", self.readme)
@@ -73,10 +77,10 @@ class ProfileReadmeTests(unittest.TestCase):
             with self.subTest(repo=repo):
                 self.assertIn(f"https://github.com/{repo}/pull/{number}", section)
 
-    def test_animated_vector_banner_is_local_and_bounded(self):
+    def test_animated_studio_banner_is_self_contained_and_bounded(self):
         banner = ROOT / "assets/poojana-systems-3d-animated.svg"
         self.assertTrue(banner.is_file())
-        self.assertLess(banner.stat().st_size, 18000)
+        self.assertLess(banner.stat().st_size, 256 * 1024)
         data = banner.read_text(encoding="utf-8")
         self.assertIn("@keyframes", data)
         self.assertNotIn("<script", data.lower())
@@ -90,10 +94,17 @@ class ProfileReadmeTests(unittest.TestCase):
         ns = "{http://www.w3.org/2000/svg}"
         self.assertIn("Poojana Kaveesh Sellahewa", root.findtext(ns + "title"))
         self.assertTrue(root.findtext(ns + "desc"))
+        self.assertEqual(len(list(root.iter(ns + "image"))), 1)
         for node in root.iter():
             for attribute, value in node.attrib.items():
                 if attribute.rsplit("}", 1)[-1] == "href":
-                    self.assertTrue(value.startswith("#"), "Banner resources must be self-contained")
+                    if node.tag == ns + "image":
+                        mime, _, payload = value.partition(",")
+                        self.assertEqual(mime, "data:image/jpeg;base64")
+                        artwork = b64decode(payload, validate=True)
+                        self.assertTrue(artwork.startswith(b"\xff\xd8\xff") and artwork.endswith(b"\xff\xd9"))
+                    else:
+                        self.assertTrue(value.startswith("#"), "Banner resources must be self-contained")
 
     def test_supporting_projects_are_linked_after_the_flagships(self):
         supporting = self.readme.partition("**Supporting projects**")[2].splitlines()
@@ -137,10 +148,10 @@ class ProfileReadmeTests(unittest.TestCase):
         toolkit = self.readme.split("## Technical toolkit\n", 1)[1]
         tools, activity = toolkit.split("## GitHub activity\n", 1)
         self.assertIn("| Area | Tools |", tools)
-        self.assertNotRegex(toolkit, r"<img\b|<picture\b|!\[")
+        self.assertNotRegex(tools, r"<img\b|<picture\b|!\[")
         stats = (ROOT / "profile-summary-card-output/github_dark/3-stats.svg").read_text(encoding="utf-8")
         self.assertEqual(update_readme_activity(self.readme, stats), self.readme)
-        self.assertLess(activity.index(SUMMARY_END), activity.index("<details>"))
+        self.assertLess(activity.index(SUMMARY_END), activity.index("<picture>"))
 
     def test_activity_refresh_matches_rows_by_label_and_preserves_the_rest_of_the_document(self):
         stats = """<svg xmlns="http://www.w3.org/2000/svg"><g>
@@ -170,21 +181,33 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("github-contribution-grid-snake-dark.svg", workflow)
         self.assertIn("github-contribution-grid-snake.svg", workflow)
 
-    def test_generated_chart_urls_are_cache_versioned(self):
-        details = self.readme.split("<summary>View activity charts</summary>", 1)[1].split("</details>", 1)[0]
+    def test_activity_graphics_are_inline_and_clicks_stay_on_the_profile(self):
+        self.assertIsNone(self.charts.find(".//details"))
+        charts = self.charts.findall("./p/a")
+        self.assertEqual(len(charts), 4)
+        targets = [link.get("name") for link in charts]
+        self.assertEqual(len(set(targets)), len(charts))
+        for link, target in zip(charts, targets):
+            with self.subTest(target=target):
+                self.assertTrue(target)
+                self.assertEqual(link.get("href"), "#" + target)
+                self.assertEqual(len(link.findall(".//img")), 1)
+        snake = self.charts.find(".//picture")
+        self.assertIsNotNone(snake)
+        output = "https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/"
+        self.assertEqual(snake.find("img").get("src"), output + "github-contribution-grid-snake.svg")
+        dark = snake.find("source[@media='(prefers-color-scheme: dark)']")
+        self.assertIsNotNone(dark)
+        self.assertEqual(dark.get("srcset"), output + "github-contribution-grid-snake-dark.svg")
+
+    def test_embedded_cards_use_the_current_generated_files(self):
+        sources = [img.get("src") for img in self.charts.iter("img")]
         for name in CHARTS:
-            pattern = re.compile(
-                re.escape(RAW + "profile-summary-card-output/github_dark/" + name)
-                + r"\?v=[a-zA-Z0-9]{8,16}"
-            )
             with self.subTest(chart=name):
-                self.assertEqual(len(pattern.findall(self.readme)), 1)
-                self.assertRegex(details, r"\[[^\]]+\]\(" + pattern.pattern + r"\)")
-        self.assertIn(
-            "[Contribution animation](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/"
-            "github-contribution-grid-snake-dark.svg)",
-            details,
-        )
+                path = "profile-summary-card-output/github_dark/" + name
+                version = sha256((ROOT / path).read_bytes()).hexdigest()[:12]
+                self.assertEqual(sources.count(f"{RAW}{path}?v={version}"), 1)
+                self.assertEqual(self.readme.count(RAW + path), 1)
 
     def test_no_obvious_placeholder_links(self):
         self.assertNotIn("]()", self.readme)

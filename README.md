@@ -1,4 +1,4 @@
-# <img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/poojana-systems-3d-animated.svg?v=52a646d7acf8" alt="Poojana Kaveesh Sellahewa — Backend and platform engineering" />
+# <a name="studio-banner" href="#studio-banner"><img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/poojana-systems-3d-animated.svg?v=c2dbd4da110d" alt="Poojana Kaveesh Sellahewa — Backend and platform engineering. A coding studio in Colombo at sunset." /></a>
 
 I’m pursuing a BSc (Hons) in Information Technology at SLIIT in Sri Lanka. I build distributed services in Java and TypeScript, with a focus on how they manage identity, exchange events and trace a request across service boundaries.
 
@@ -50,12 +50,20 @@ A Playwright test follows one report from submission to closure across all three
 **3.3k** commits · **1.3k** pull requests · **13** stars earned
 <!-- github-activity:end -->
 
-<details>
-<summary>View activity charts</summary>
+<p align="center">
+  <a name="contribution-calendar" href="#contribution-calendar">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/github-contribution-grid-snake-dark.svg" />
+      <img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/github-contribution-grid-snake.svg" alt="An animated snake moves across my GitHub contribution calendar" />
+    </picture>
+  </a>
+</p>
 
-- [Contribution history](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=33148f531577)
-- [Languages by repository](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/1-repos-per-language.svg?v=6a9ae3742029)
-- [Full statistics](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/3-stats.svg?v=53ae06d46fbd)
-- [Contribution animation](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/github-contribution-grid-snake-dark.svg)
+<p align="center">
+  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=33148f531577" alt="My contribution history over the past year" /></a>
+</p>
 
-</details>
+<p align="center">
+  <a name="profile-statistics" href="#profile-statistics"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/3-stats.svg?v=53ae06d46fbd" alt="GitHub totals for stars, commits, pull requests, issues and repositories contributed to" /></a>
+  <a name="repository-languages" href="#repository-languages"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/1-repos-per-language.svg?v=6a9ae3742029" alt="Languages by share of repositories, with percentages" /></a>
+</p>
