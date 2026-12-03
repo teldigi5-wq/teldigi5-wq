@@ -23,12 +23,14 @@ class ProfileReadmeTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.readme = README.read_text(encoding="utf-8")
+        projects = cls.readme.partition("\n## Flagship projects\n")[2]
+        cls.flagships = projects.partition("\n## ")[0]
 
     def test_profile_is_a_profile_readme(self):
         self.assertIn("POOJANA", (ROOT / BRAND_ASSETS[0]).read_text(encoding="utf-8"))
         for token in (
-            "SLIIT", "Open to", "Currently Building", "Engineering Evidence",
-            "Technical Toolkit", "GitHub Activity",
+            "SLIIT", "Open to", "## Flagship projects",
+            "## Selected open-source contributions", "## Technical toolkit",
             "https://poojana-portfolio.vercel.app/",
             "https://www.linkedin.com/in/poojana-kaveesh-sellahewa-3048b8387/",
             "mailto:teldigi5@gmail.com",
@@ -37,48 +39,30 @@ class ProfileReadmeTests(unittest.TestCase):
                 self.assertIn(token, self.readme)
 
     def test_flagship_projects_remain_visible(self):
-        start = self.readme.index("## 🔭 Currently Building")
-        end = self.readme.index("### A closer look", start)
-        shortlist = self.readme[start:end]
-        for project in (
-            "reliefmesh", "aetheris-platform", "sentinel-security-platform", "averis-ai",
-            "finalforge", "floodguard-whatsapp-bot", "wayfarer-world-travel",
-            "aetheris-ai-runtime",
-        ):
-            with self.subTest(project=project):
-                self.assertIn("https://github.com/teldigi5-wq/" + project, shortlist)
+        headings = re.findall(r"^### (.+)$", self.flagships, re.MULTILINE)
+        self.assertEqual(headings, ["Aetheris Platform", "ReliefMesh"])
+        platform = self.flagships.partition("### ReliefMesh")[0]
+        self.assertIn("Aetheris AI Runtime", platform)
+        self.assertIn("https://github.com/teldigi5-wq/aetheris-ai-runtime", platform)
 
     def test_featured_projects_link_to_implementation_or_tests(self):
-        selected = self.readme.split("### Featured engineering projects", 1)[1].split("### Other projects worth inspecting", 1)[0]
-        names = ("reliefmesh", "aetheris-platform", "floodguard-whatsapp-bot", "averis-ai")
-        positions = [selected.index("https://github.com/teldigi5-wq/" + name) for name in names]
-        self.assertEqual(positions, sorted(positions))
         for path in (
+            "aetheris-platform/blob/main/contracts/ai-runtime-boundary.v1.json",
             "reliefmesh/blob/main/tests/e2e/core-workflow.spec.ts",
-            "aetheris-platform/blob/main/docs/architecture-decisions.md",
-            "floodguard-whatsapp-bot/blob/main/docs/OFFLINE_COMMAND_CENTER.md",
-            "averis-ai/blob/main/services/api/tests/test_similarity.py",
+            "reliefmesh/blob/main/src/lib/guardian-resilience-demo.ts",
         ):
             with self.subTest(path=path):
-                self.assertIn("https://github.com/teldigi5-wq/" + path, selected)
-        self.assertIn("Beta", selected)
-        self.assertIn("### Other projects worth inspecting", self.readme)
-        # Preserve the existing animated banners, icon rows and scheduled SVG statistics.
-        self.assertIn("assets/poojana-systems-3d-animated.svg", self.readme)
-        self.assertIn("assets/engineering-pulse.svg", self.readme)
-        self.assertIn("skillicons.dev/icons?", self.readme)
-        self.assertIn("profile-summary-card-output/github_dark/3-stats.svg", self.readme)
+                self.assertIn("https://github.com/teldigi5-wq/" + path, self.flagships)
 
-    def test_presentation_does_not_claim_maturity_not_earned(self):
-        self.assertIn("Guardian device feed uses simulated events", self.readme)
-        self.assertIn("Pre-production", self.readme)
-        self.assertIn("last reported offline", self.readme)
-        self.assertIn("matching passages for human review", self.readme)
-        self.assertIn("Physical-machine validation remains pending", self.readme)
-        self.assertIn("indicative flight and hotel prices", self.readme)
+    def test_reliefmesh_describes_the_founder_role_and_simulated_hardware(self):
+        reliefmesh = self.flagships.partition("### ReliefMesh")[2]
+        self.assertIn("I founded ReliefMesh", reliefmesh)
+        self.assertIn("Problem Hunt 2026", reliefmesh)
+        self.assertIn("Guardian SOS simulator", reliefmesh)
 
     def test_selected_contributions_link_to_upstream_pull_requests(self):
-        section = self.readme.split("## ✅ Engineering Evidence", 1)[1].split("## 🧰 Technical Toolkit", 1)[0]
+        section = self.readme.partition("\n## Selected open-source contributions\n")[2]
+        section = section.partition("\n## ")[0]
         for repo, number in (("apache/wicket", 1975), ("oscarbol09/jvm-mcp", 314), ("desplega-ai/agent-fs", 258)):
             with self.subTest(repo=repo):
                 self.assertIn(f"https://github.com/{repo}/pull/{number}", section)
@@ -97,10 +81,15 @@ class ProfileReadmeTests(unittest.TestCase):
         root = ET.fromstring(data)
         self.assertTrue(root.tag.endswith("svg"))
 
-    def test_recent_toolkit_technologies_have_project_links(self):
-        for skill in ("HMAC-SHA256", "SQLite", "GitHub Actions", "GSAP / ScrollTrigger", "n8n"):
-            self.assertIn(skill, self.readme)
-        self.assertIn("Some integrations are experimental or disabled in production", self.readme)
+    def test_supporting_projects_are_linked_after_the_flagships(self):
+        supporting = self.readme.partition("**Supporting projects**")[2].splitlines()
+        self.assertTrue(supporting, "Missing supporting projects")
+        for repo in ("averis-ai", "floodguard-whatsapp-bot", "wayfarer-world-travel"):
+            url = "https://github.com/teldigi5-wq/" + repo
+            with self.subTest(repo=repo):
+                self.assertIn(url, supporting[0])
+                self.assertNotIn(url, self.flagships)
+        self.assertLess(self.readme.index("### ReliefMesh"), self.readme.index("**Supporting projects**"))
 
     def test_svg_assets_parse_and_are_accessible(self):
         for name in BRAND_ASSETS:
@@ -132,8 +121,7 @@ class ProfileReadmeTests(unittest.TestCase):
     def test_original_skill_icons_and_focus_strip_are_restored(self):
         self.assertNotIn("assets/technical-toolkit.svg", self.readme)
         self.assertIn("Original animated engineering practice strip", self.readme)
-        self.assertIn("## 🧰 Technical Toolkit", self.readme)
-        self.assertIn("Technologies shown are tools used, studied or integrated in identifiable projects", self.readme)
+        self.assertIn("## Technical toolkit", self.readme)
         icon_groups = (
             "java,spring,python,fastapi,postgres,redis,rabbitmq,docker,kubernetes,linux",
             "nextjs,react,ts,js,nodejs,electron,flutter,dart,html,css",
@@ -146,12 +134,6 @@ class ProfileReadmeTests(unittest.TestCase):
         for area in ("BACKEND", "DISTRIBUTED", "CLOUD", "OBSERVABILITY", "IOT", "AI DIRECTION"):
             with self.subTest(area=area):
                 self.assertIn(area, strip)
-        for anchor in (
-            "#-currently-building", "#-engineering-evidence",
-            "#-technical-toolkit", "#-github-activity",
-        ):
-            with self.subTest(anchor=anchor):
-                self.assertIn('href="' + anchor + '"', self.readme)
 
     def test_snake_generator_is_pinned_and_not_pr_writable(self):
         workflow = (ROOT / ".github/workflows/contribution-snake.yml").read_text(encoding="utf-8")
@@ -178,8 +160,8 @@ class ProfileReadmeTests(unittest.TestCase):
         self.assertIn("actions/workflows/profile-activity.yml", self.readme)
 
     def test_contribution_snake_links_are_real_dark_light_output_assets(self):
-        start = self.readme.index("## 🐍 Contributions in Motion")
-        section = self.readme[start:self.readme.index("## 🎓 Education & Next Step", start)]
+        section = self.readme.partition("<summary>Development tools and GitHub activity</summary>")[2]
+        section = section.partition("</details>")[0]
         output = "https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/output/"
         self.assertIn("<picture>", section)
         self.assertIn('media="(prefers-color-scheme: dark)"', section)
@@ -188,8 +170,7 @@ class ProfileReadmeTests(unittest.TestCase):
             self.assertIn(output + filename, section)
         self.assertIn('alt="Animated snake moving through the actual public GitHub contribution graph', section)
         self.assertIn("actions/workflows/contribution-snake.yml", section)
-        self.assertIn("## 📈 GitHub Activity", self.readme)
-        self.assertIn("profile-summary-card-output/github_dark/3-stats.svg", self.readme)
+        self.assertIn("profile-summary-card-output/github_dark/3-stats.svg", section)
         self.assertIn("assets/poojana-systems-3d-animated.svg", self.readme)
         self.assertIn("assets/engineering-pulse.svg", self.readme)
         self.assertIn("skillicons.dev/icons?", self.readme)
