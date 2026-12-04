@@ -102,35 +102,35 @@ I founded ReliefMesh to help Sri Lankan communities coordinate disaster response
 
 ## Technical toolkit
 
-<!-- Technology icons from Devicon, pinned to a verified revision. -->
-<p>
-  <strong>Backend and data</strong><br />
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/java/java-original.svg" width="36" height="36" alt="Java" title="Java" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/spring/spring-original.svg" width="36" height="36" alt="Spring Boot" title="Spring Boot" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg" width="36" height="36" alt="TypeScript" title="TypeScript" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nodejs/nodejs-original.svg" width="36" height="36" alt="Node.js" title="Node.js" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/postgresql/postgresql-original.svg" width="36" height="36" alt="PostgreSQL" title="PostgreSQL" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/redis/redis-original.svg" width="36" height="36" alt="Redis" title="Redis" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/rabbitmq/rabbitmq-original.svg" width="36" height="36" alt="RabbitMQ" title="RabbitMQ" /></a><br />
-  <sub>Java · Spring Boot · TypeScript · Node.js · PostgreSQL · Redis · RabbitMQ</sub>
+<!-- Technology icons from Devicon, pinned to a verified revision. Ordered by how much I use them. -->
+<p align="center">
+  <strong>Languages and backend</strong><br />
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/java/java-original.svg" width="40" height="40" alt="Java" title="Java" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/spring/spring-original.svg" width="40" height="40" alt="Spring Boot" title="Spring Boot" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/typescript/typescript-original.svg" width="40" height="40" alt="TypeScript" title="TypeScript" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/python/python-original.svg" width="40" height="40" alt="Python" title="Python" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/fastapi/fastapi-original.svg" width="40" height="40" alt="FastAPI" title="FastAPI" /></a><br />
+  <sub>Java · Spring Boot · TypeScript · Python · FastAPI</sub>
 </p>
 
-<p>
-  <strong>Web applications</strong><br />
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nextjs/nextjs-original.svg" width="36" height="36" alt="Next.js" title="Next.js" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/react/react-original.svg" width="36" height="36" alt="React" title="React" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/prisma-toolkit.svg" width="36" height="36" alt="Prisma" title="Prisma" /></a><br />
-  <sub>Next.js · React · Prisma</sub>
+<p align="center">
+  <strong>Data, messaging and infrastructure</strong><br />
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/postgresql/postgresql-original.svg" width="40" height="40" alt="PostgreSQL" title="PostgreSQL" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/redis/redis-original.svg" width="40" height="40" alt="Redis" title="Redis" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/rabbitmq/rabbitmq-original.svg" width="40" height="40" alt="RabbitMQ" title="RabbitMQ" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/docker/docker-original.svg" width="40" height="40" alt="Docker" title="Docker" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/kubernetes/kubernetes-original.svg" width="40" height="40" alt="Kubernetes" title="Kubernetes" /></a><br />
+  <sub>PostgreSQL · Redis · RabbitMQ · Docker · Kubernetes</sub>
 </p>
 
-<p>
-  <strong>Testing and delivery</strong><br />
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/junit/junit-original.svg" width="36" height="36" alt="JUnit" title="JUnit" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/vitest/vitest-original.svg" width="36" height="36" alt="Vitest" title="Vitest" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/playwright/playwright-original.svg" width="36" height="36" alt="Playwright" title="Playwright" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/docker/docker-original.svg" width="36" height="36" alt="Docker" title="Docker" /></a>
-  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/githubactions/githubactions-original.svg" width="36" height="36" alt="GitHub Actions" title="GitHub Actions" /></a><br />
-  <sub>JUnit · Vitest · Playwright · Docker · GitHub Actions</sub>
+<p align="center">
+  <strong>Web, quality and observability</strong><br />
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/nextjs/nextjs-original.svg" width="40" height="40" alt="Next.js" title="Next.js" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/react/react-original.svg" width="40" height="40" alt="React" title="React" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/playwright/playwright-original.svg" width="40" height="40" alt="Playwright" title="Playwright" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/githubactions/githubactions-original.svg" width="40" height="40" alt="GitHub Actions" title="GitHub Actions" /></a>
+  <a href="#technical-toolkit"><img src="https://raw.githubusercontent.com/devicons/devicon/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6/icons/grafana/grafana-original.svg" width="40" height="40" alt="Grafana" title="Grafana" /></a><br />
+  <sub>Next.js · React · Playwright · GitHub Actions · Grafana</sub>
 </p>
 
 ## GitHub activity
