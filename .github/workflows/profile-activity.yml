@@ -35,6 +35,7 @@ jobs:
           THEME: github_dark
           AUTO_PUSH: 'false'
           ANIMATION: 'none'
+          UTC_OFFSET: '5.5'
 
       - name: Test chart enhancements
         run: python3 scripts/enhance_activity_cards.py --self-test
@@ -82,7 +83,9 @@ jobs:
             README.md \
             profile-summary-card-output/github_dark/0-profile-details.svg \
             profile-summary-card-output/github_dark/1-repos-per-language.svg \
-            profile-summary-card-output/github_dark/3-stats.svg
+            profile-summary-card-output/github_dark/3-stats.svg \
+            profile-summary-card-output/github_dark/2-most-commit-language.svg \
+            profile-summary-card-output/github_dark/4-productive-time.svg
           if git diff --cached --quiet; then
             echo 'Statistics unchanged; nothing to commit.'
             exit 0
