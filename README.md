@@ -1,4 +1,4 @@
-# <a name="studio-banner" href="#studio-banner"><img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/poojana-systems-3d-animated.svg?v=c2dbd4da110d" alt="Poojana Kaveesh Sellahewa — Backend and platform engineering. A coding studio in Colombo at sunset." /></a>
+# <a name="studio-banner" href="#studio-banner"><img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/poojana-systems-3d-animated.svg?v=325bfcd171ad" alt="Poojana Kaveesh Sellahewa — Backend and platform engineering. A coding studio in Colombo at sunset." /></a>
 
 I’m pursuing a BSc (Hons) in Information Technology at SLIIT in Sri Lanka. I build distributed services in Java and TypeScript, with a focus on how they manage identity, exchange events and trace a request across service boundaries.
 
