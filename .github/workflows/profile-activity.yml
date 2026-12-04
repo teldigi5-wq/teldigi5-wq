@@ -52,7 +52,7 @@ jobs:
           path = Path('README.md')
           html = path.read_text(encoding='utf-8')
           base = 'https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/'
-          for name in ('0-profile-details.svg', '1-repos-per-language.svg', '3-stats.svg'):
+          for name in ('0-profile-details.svg', '1-repos-per-language.svg', '2-most-commit-language.svg', '3-stats.svg', '4-productive-time.svg'):
               url = base + name
               regex = re.compile(re.escape(url) + r'(?:\?v=[A-Za-z0-9]+)?')
               if len(regex.findall(html)) != 1:

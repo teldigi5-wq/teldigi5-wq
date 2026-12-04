@@ -21,7 +21,9 @@ BRAND_ASSETS = ("assets/engineering-hero.svg", "assets/engineering-pulse.svg")
 CHARTS = (
     "0-profile-details.svg",
     "1-repos-per-language.svg",
+    "2-most-commit-language.svg",
     "3-stats.svg",
+    "4-productive-time.svg",
 )
 RAW = "https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/"
 
@@ -196,7 +198,7 @@ class ProfileReadmeTests(unittest.TestCase):
     def test_activity_graphics_are_inline_and_clicks_stay_on_the_profile(self):
         self.assertIsNone(self.charts.find(".//details"))
         charts = self.charts.findall("./p/a")
-        self.assertEqual(len(charts), 4)
+        self.assertEqual(len(charts), 6)
         targets = [link.get("name") for link in charts]
         self.assertEqual(len(set(targets)), len(charts))
         for link, target in zip(charts, targets):
