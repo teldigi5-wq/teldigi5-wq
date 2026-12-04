@@ -1,32 +1,81 @@
 # <a name="studio-banner" href="#studio-banner"><img width="100%" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/poojana-systems-3d-animated.svg?v=325bfcd171ad" alt="Poojana Kaveesh Sellahewa — Backend and platform engineering. A coding studio in Colombo at sunset." /></a>
 
-I build backend systems in **Java and TypeScript**, with a focus on authentication, event-driven architecture and observability. I’m pursuing a **BSc (Hons) in Information Technology at SLIIT**, Sri Lanka.
+<div align="center">
+
+<a href="https://poojana-portfolio.vercel.app/"><img src="https://img.shields.io/badge/Portfolio-poojana--portfolio.vercel.app-111827?style=for-the-badge&logo=vercel&logoColor=white" alt="Portfolio" /></a>
+<a href="https://www.linkedin.com/in/poojana-kaveesh-sellahewa-3048b8387/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
+<a href="mailto:teldigi5@gmail.com"><img src="https://img.shields.io/badge/Email-teldigi5%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
+<a href="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/Poojana_Kaveesh_ATS_2026.pdf"><img src="https://img.shields.io/badge/CV-Download_PDF-F59E0B?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Download CV" /></a>
+
+<img src="https://img.shields.io/badge/Open_to-Remote_backend_%26_platform_roles-16A34A?style=flat-square" alt="Open to remote backend and platform roles" />
+<img src="https://img.shields.io/badge/Based_in-Colombo%2C_Sri_Lanka_(UTC%2B5%3A30)-334155?style=flat-square" alt="Based in Colombo, Sri Lanka" />
+
+</div>
+
+### Hi, I'm Poojana Kaveesh Sellahewa: backend and platform engineer
+
+I build backend systems in **Java and TypeScript**. My focus is on the parts that have to be right: **authentication, event-driven architecture, observability and secure delivery**. I'm pursuing a **BSc (Hons) in Information Technology at SLIIT**, Sri Lanka, and I'm the founder of **ReliefMesh**.
 
 **Open to remote backend and platform engineering roles**, including internships and contract work.
 
-[Portfolio](https://poojana-portfolio.vercel.app/) · [CV (PDF)](https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/Poojana_Kaveesh_ATS_2026.pdf) · [LinkedIn](https://www.linkedin.com/in/poojana-kaveesh-sellahewa-3048b8387/) · [Email](mailto:teldigi5@gmail.com)
+<table>
+<tr>
+<td width="50%" valign="top">
+
+**How I engineer**
+
+- **Prove it first.** Every security fix starts as a failing test.
+- **Fail closed.** Missing secrets, bad tokens or stale data stop the system instead of being guessed around.
+- **Evidence over claims.** CI checks that the docs never claim more than was verified.
+- **Defence in depth.** Each service verifies identity itself, so bypassing the gateway gets you nothing.
+
+</td>
+<td width="50%" valign="top">
+
+**At a glance**
+
+- 🏗️ 4 Spring Boot services behind a JWT gateway
+- 🔍 Full OpenTelemetry → Prometheus, Loki, Tempo → Grafana
+- 🛡️ 100+ CI workflows: CodeQL, SBOM + OSV, Trivy
+- 🌏 3 fixes merged upstream, including **Apache Wicket**
+- 🚨 Founder of ReliefMesh · **Problem Hunt 2026**
+
+</td>
+</tr>
+</table>
 
 ## Flagship projects
 
 ### Aetheris Platform
 
-A **Java 21 and Spring Boot** microservices platform built around service authentication, event-driven auditing and observability.
+A **Java 21 and Spring Boot** microservices platform built around service authentication, event-driven auditing and observability. It is my flagship backend project.
 
-- JWT authentication at the API gateway and downstream services, with Redis rate limiting.
+```mermaid
+flowchart LR
+    UI[React dashboard] --> GW[API gateway<br/>JWT · scopes · Redis rate limits]
+    GW --> ID[Identity] & US[Users] & AU[Audit]
+    US -- events --> MQ{{RabbitMQ}} --> AU
+    ID & US & AU --> PG[(PostgreSQL)]
+    GW --> RT[Aetheris AI Runtime]
+```
+
+- JWT authentication at the API gateway **and** in every downstream service, with Redis rate limiting.
 - PostgreSQL persistence, with user-creation events carried by RabbitMQ into an append-only audit log.
-- OpenTelemetry traces requests across service boundaries.
+- OpenTelemetry traces each request across service boundaries.
+- Five real security bugs found and fixed, each reproduced in CI first: IDOR, an encoded-URL auth bypass, refresh-token reuse, a poison message and a start-order crash.
 
-The companion **Aetheris AI Runtime** coordinates tasks and approvals through a versioned integration contract.
+The companion **Aetheris AI Runtime** coordinates tasks and approvals through a versioned integration contract. Models propose actions, and deterministic policy decides.
 
-[Platform](https://github.com/teldigi5-wq/aetheris-platform) · [AI runtime](https://github.com/teldigi5-wq/aetheris-ai-runtime) · [Integration contract](https://github.com/teldigi5-wq/aetheris-platform/blob/main/contracts/ai-runtime-boundary.v1.json) · [2,000+ commits](https://github.com/teldigi5-wq/aetheris-platform/commits/main/)
+[Platform](https://github.com/teldigi5-wq/aetheris-platform) · [AI runtime](https://github.com/teldigi5-wq/aetheris-ai-runtime) · [Integration contract](https://github.com/teldigi5-wq/aetheris-platform/blob/main/contracts/ai-runtime-boundary.v1.json) · [Security case studies](https://github.com/teldigi5-wq/aetheris-platform/blob/main/docs/security/case-studies.md) · [2,000+ commits](https://github.com/teldigi5-wq/aetheris-platform/commits/main/)
 
 ### ReliefMesh
 
-I founded ReliefMesh to help Sri Lankan communities coordinate disaster response. The **Next.js and TypeScript prototype** is being prepared for **Problem Hunt 2026**.
+I founded ReliefMesh to help Sri Lankan communities coordinate disaster response, from a citizen's SOS to a closed incident. The **Next.js and TypeScript prototype** is being prepared for **Problem Hunt 2026**.
 
-- Incident reporting, responder assignment and case closure share one workflow.
+- Incident reporting, verification, responder assignment and case closure share one audited workflow.
 - A Playwright test verifies the complete flow across resident, operator and responder roles.
 - The Guardian SOS simulator models queued alerts and retries over LTE, SMS and a LoRa relay.
+- SOS reports arrive from the web, a mobile app and WhatsApp through an HMAC-signed ingest endpoint.
 
 [Project site](https://reliefmesh-theta.vercel.app/) · [Repository](https://github.com/teldigi5-wq/reliefmesh) · [Workflow test](https://github.com/teldigi5-wq/reliefmesh/blob/main/tests/e2e/core-workflow.spec.ts) · [SOS simulation](https://github.com/teldigi5-wq/reliefmesh/blob/main/src/lib/guardian-resilience-demo.ts)
 
@@ -40,7 +89,16 @@ I founded ReliefMesh to help Sri Lankan communities coordinate disaster response
 
 [Support my open-source work on GitHub Sponsors](https://github.com/sponsors/teldigi5-wq)
 
-**Supporting projects** · [Averis AI · Python document analysis](https://github.com/teldigi5-wq/averis-ai) · [FloodGuard · IoT flood monitoring](https://github.com/teldigi5-wq/floodguard-whatsapp-bot) · [Wayfarer · frontend design](https://github.com/teldigi5-wq/wayfarer-world-travel)
+## More projects
+
+**Supporting projects** · [Averis AI · Python document analysis](https://github.com/teldigi5-wq/averis-ai) · [FloodGuard · IoT flood monitoring](https://github.com/teldigi5-wq/floodguard-whatsapp-bot) · [Wayfarer · frontend design](https://github.com/teldigi5-wq/wayfarer-world-travel) · [Sentinel · security operations](https://github.com/teldigi5-wq/sentinel-security-platform)
+
+| Project | What it shows | Stack |
+| --- | --- | --- |
+| [Averis AI](https://github.com/teldigi5-wq/averis-ai) | Evidence-first similarity analysis, Supabase RLS, idempotent billing webhooks | FastAPI · Next.js · pgvector |
+| [Sentinel](https://github.com/teldigi5-wq/sentinel-security-platform) | HMAC-signed sensor ingestion, replay resistance, a tamper-evident audit chain | FastAPI · Next.js · SQLite |
+| [FloodGuard](https://github.com/teldigi5-wq/floodguard-whatsapp-bot) | IoT telemetry to WhatsApp alerts that never announce a false "all clear" | Node.js · Firebase · Arduino |
+| [Wayfarer](https://github.com/teldigi5-wq/wayfarer-world-travel) | A worldwide travel planner that never invents a price, with a deploy-exposure lockdown | Vanilla JS · Vercel |
 
 ## Technical toolkit
 
