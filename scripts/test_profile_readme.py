@@ -66,9 +66,9 @@ class ProfileReadmeTests(unittest.TestCase):
             with self.subTest(path=path):
                 self.assertIn("https://github.com/teldigi5-wq/" + path, self.flagships)
 
-    def test_reliefmesh_describes_the_founder_role_and_simulated_hardware(self):
+    def test_reliefmesh_describes_the_concept_and_simulated_hardware(self):
         reliefmesh = self.flagships.partition("### ReliefMesh")[2]
-        self.assertIn("I founded ReliefMesh", reliefmesh)
+        self.assertIn("ReliefMesh is a concept", reliefmesh)
         self.assertIn("Problem Hunt 2026", reliefmesh)
         self.assertIn("Guardian SOS simulator", reliefmesh)
 

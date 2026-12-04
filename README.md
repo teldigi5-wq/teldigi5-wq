@@ -14,7 +14,7 @@
 
 ### Hi, I'm Poojana Kaveesh Sellahewa: backend and platform engineer
 
-I build backend systems in **Java and TypeScript**. My focus is on the parts that have to be right: **authentication, event-driven architecture, observability and secure delivery**. I'm pursuing a **BSc (Hons) in Information Technology at SLIIT**, Sri Lanka, and I'm the founder of **ReliefMesh**.
+I build backend systems in **Java and TypeScript**. My focus is on the parts that have to be right: **authentication, event-driven architecture, observability and secure delivery**. I'm pursuing a **BSc (Hons) in Information Technology at SLIIT**, Sri Lanka.
 
 **Open to remote backend and platform engineering roles**, including internships and contract work.
 
@@ -38,7 +38,7 @@ I build backend systems in **Java and TypeScript**. My focus is on the parts tha
 - 🔍 Full OpenTelemetry → Prometheus, Loki, Tempo → Grafana
 - 🛡️ 100+ CI workflows: CodeQL, SBOM + OSV, Trivy
 - 🌏 3 fixes merged upstream, including **Apache Wicket**
-- 🚨 Founder of ReliefMesh · **Problem Hunt 2026**
+- 🌐 4 live websites designed and shipped for brands and a restaurant
 
 </td>
 </tr>
@@ -70,7 +70,7 @@ The companion **Aetheris AI Runtime** coordinates tasks and approvals through a 
 
 ### ReliefMesh
 
-I founded ReliefMesh to help Sri Lankan communities coordinate disaster response, from a citizen's SOS to a closed incident. The **Next.js and TypeScript prototype** is being prepared for **Problem Hunt 2026**.
+ReliefMesh is a concept I designed to help Sri Lankan communities coordinate disaster response, from a citizen's SOS to a closed incident. The **Next.js and TypeScript prototype** is being prepared for **Problem Hunt 2026**.
 
 - Incident reporting, verification, responder assignment and case closure share one audited workflow.
 - A Playwright test verifies the complete flow across resident, operator and responder roles.
@@ -99,6 +99,15 @@ I founded ReliefMesh to help Sri Lankan communities coordinate disaster response
 | [Sentinel](https://github.com/teldigi5-wq/sentinel-security-platform) | HMAC-signed sensor ingestion, replay resistance, a tamper-evident audit chain | FastAPI · Next.js · SQLite |
 | [FloodGuard](https://github.com/teldigi5-wq/floodguard-whatsapp-bot) | IoT telemetry to WhatsApp alerts that never announce a false "all clear" | Node.js · Firebase · Arduino |
 | [Wayfarer](https://github.com/teldigi5-wq/wayfarer-world-travel) | A worldwide travel planner that never invents a price, with a deploy-exposure lockdown | Vanilla JS · Vercel |
+
+## Websites I've designed and built
+
+| Website | What it is | Built with |
+| --- | --- | --- |
+| [Sencrea Store](https://sencrea-store.vercel.app/) | An online shoe store with 80 products, URL-synced filters, a full checkout flow and zero axe-core accessibility violations | HTML · CSS · ES modules |
+| [Sencria Real Estate](https://sencria.vercel.app/) | A cinematic Colombo real-estate homepage with a scroll-scrubbed hero film | Next.js · GSAP · Lenis |
+| [SENCRIA](https://sencria-website.vercel.app/) | A studio website with a real-time WebGL hero that falls back gracefully on low-end devices | Next.js · Three.js · GSAP |
+| [999 Lounge Wellawaya](https://999-lounge-wellawaya.vercel.app/) | A restaurant and private-events website with a searchable 36-dish menu and an event enquiry flow | HTML · CSS · JavaScript |
 
 ## Technical toolkit
 
