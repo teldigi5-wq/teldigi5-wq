@@ -147,8 +147,19 @@ class ProfileReadmeTests(unittest.TestCase):
     def test_toolkit_and_activity_are_readable_without_images(self):
         toolkit = self.readme.split("## Technical toolkit\n", 1)[1]
         tools, activity = toolkit.split("## GitHub activity\n", 1)
-        self.assertIn("| Area | Tools |", tools)
-        self.assertNotRegex(tools, r"<img\b|<picture\b|!\[")
+        groups = ET.fromstring(f"<section>{tools}</section>").findall("p")
+        self.assertEqual(len(groups), 3)
+        for group in groups:
+            with self.subTest(group=group.findtext("strong")):
+                self.assertTrue(group.findtext("strong"))
+                label = group.findtext("sub")
+                self.assertTrue(label)
+                link = group.find("a")
+                self.assertEqual(link.get("href"), "#technical-toolkit")
+                for icon in link.findall("img"):
+                    self.assertIn(icon.get("alt"), label)
+                    self.assertEqual(icon.get("width"), icon.get("height"))
+        self.assertEqual(sum(len(group.findall("a/img")) for group in groups), 15)
         stats = (ROOT / "profile-summary-card-output/github_dark/3-stats.svg").read_text(encoding="utf-8")
         self.assertEqual(update_readme_activity(self.readme, stats), self.readme)
         self.assertLess(activity.index(SUMMARY_END), activity.index("<picture>"))
