@@ -151,7 +151,7 @@ ReliefMesh is a concept I designed to help Sri Lankan communities coordinate dis
 ## GitHub activity
 
 <!-- github-activity:start -->
-**3.3k** commits · **1.3k** pull requests · **13** stars earned
+**3.4k** commits · **1.3k** pull requests · **13** stars earned
 <!-- github-activity:end -->
 
 <p align="center">
@@ -164,15 +164,15 @@ ReliefMesh is a concept I designed to help Sri Lankan communities coordinate dis
 </p>
 
 <p align="center">
-  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=418d163a8ffe" alt="My contribution history over the past year" /></a>
+  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=3aa370e8e5c5" alt="My contribution history over the past year" /></a>
 </p>
 
 <p align="center">
-  <a name="profile-statistics" href="#profile-statistics"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/3-stats.svg?v=53ae06d46fbd" alt="GitHub totals for stars, commits, pull requests, issues and repositories contributed to" /></a>
-  <a name="productive-hours" href="#productive-hours"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/4-productive-time.svg?v=d90c3141c56b" alt="Commits by hour of day in Colombo time" /></a>
+  <a name="profile-statistics" href="#profile-statistics"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/3-stats.svg?v=4cd2505d7a6b" alt="GitHub totals for stars, commits, pull requests, issues and repositories contributed to" /></a>
+  <a name="productive-hours" href="#productive-hours"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/4-productive-time.svg?v=785414eda7b2" alt="Commits by hour of day in Colombo time" /></a>
 </p>
 
 <p align="center">
-  <a name="commit-languages" href="#commit-languages"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/2-most-commit-language.svg?v=863d61f224e7" alt="Languages by share of commits" /></a>
+  <a name="commit-languages" href="#commit-languages"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/2-most-commit-language.svg?v=d2df731f92e7" alt="Languages by share of commits" /></a>
   <a name="repository-languages" href="#repository-languages"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/1-repos-per-language.svg?v=6a9ae3742029" alt="Languages by share of repositories, with percentages" /></a>
 </p>
