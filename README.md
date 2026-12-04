@@ -155,7 +155,7 @@ I founded ReliefMesh to help Sri Lankan communities coordinate disaster response
 </p>
 
 <p align="center">
-  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=33148f531577" alt="My contribution history over the past year" /></a>
+  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=8189ed755039" alt="My contribution history over the past year" /></a>
 </p>
 
 <p align="center">
