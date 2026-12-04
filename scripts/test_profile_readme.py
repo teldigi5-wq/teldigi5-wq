@@ -154,9 +154,10 @@ class ProfileReadmeTests(unittest.TestCase):
                 self.assertTrue(group.findtext("strong"))
                 label = group.findtext("sub")
                 self.assertTrue(label)
-                link = group.find("a")
-                self.assertEqual(link.get("href"), "#technical-toolkit")
-                for icon in link.findall("img"):
+                for link in group.findall("a"):
+                    self.assertEqual(link.get("href"), "#technical-toolkit")
+                    icon = link.find("img")
+                    self.assertIsNotNone(icon)
                     self.assertIn(icon.get("alt"), label)
                     self.assertEqual(icon.get("width"), icon.get("height"))
         self.assertEqual(sum(len(group.findall("a/img")) for group in groups), 15)
