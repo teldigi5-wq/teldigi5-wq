@@ -160,7 +160,7 @@ class ProfileReadmeTests(unittest.TestCase):
                     self.assertIsNotNone(icon)
                     self.assertIn(icon.get("alt"), label)
                     self.assertEqual(icon.get("width"), icon.get("height"))
-        self.assertEqual(sum(len(group.findall("a/img")) for group in groups), 15)
+        self.assertEqual(sum(len(group.findall("a/img")) for group in groups), 21)
         stats = (ROOT / "profile-summary-card-output/github_dark/3-stats.svg").read_text(encoding="utf-8")
         self.assertEqual(update_readme_activity(self.readme, stats), self.readme)
         self.assertLess(activity.index(SUMMARY_END), activity.index("<picture>"))
