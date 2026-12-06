@@ -6,6 +6,7 @@
 <a href="https://www.linkedin.com/in/poojana-kaveesh-sellahewa-3048b8387/"><img src="https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>
 <a href="mailto:teldigi5@gmail.com"><img src="https://img.shields.io/badge/Email-teldigi5%40gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" /></a>
 <a href="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/assets/Poojana_Kaveesh_ATS_2026.pdf"><img src="https://img.shields.io/badge/CV-Download_PDF-F59E0B?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Download CV" /></a>
+<a href="https://sencria-website.vercel.app/"><img src="https://img.shields.io/badge/Business-SENCRIA_%C2%B7_Let%27s_talk-7C3AED?style=for-the-badge&logo=googlechrome&logoColor=white" alt="My business: SENCRIA. Let's talk business" /></a>
 
 <img src="https://img.shields.io/badge/Open_to-Remote_backend_%26_platform_roles-16A34A?style=flat-square" alt="Open to remote backend and platform roles" />
 <img src="https://img.shields.io/badge/Based_in-Colombo%2C_Sri_Lanka_(UTC%2B5%3A30)-334155?style=flat-square" alt="Based in Colombo, Sri Lanka" />
@@ -17,6 +18,8 @@
 I build backend systems in **Java and TypeScript**. My focus is on the parts that have to be right: **authentication, event-driven architecture, observability and secure delivery**. I'm pursuing a **BSc (Hons) in Information Technology at SLIIT**, Sri Lanka.
 
 **Open to remote backend and platform engineering roles**, including internships and contract work.
+
+**Have a project in mind? Let's talk business.** I run [**SENCRIA**](https://sencria-website.vercel.app/), my software studio. We build AI automation, websites, mobile apps, custom software, SaaS platforms and MVPs for clients worldwide. Start a project on the [SENCRIA website](https://sencria-website.vercel.app/) or email me at [teldigi5@gmail.com](mailto:teldigi5@gmail.com).
 
 <table>
 <tr>
@@ -106,7 +109,7 @@ ReliefMesh is a concept I designed to help Sri Lankan communities coordinate dis
 | --- | --- | --- |
 | [Sencrea Store](https://sencrea-store.vercel.app/) | An online shoe store with 80 products, URL-synced filters, a full checkout flow and zero axe-core accessibility violations | HTML · CSS · ES modules |
 | [Sencria Real Estate](https://sencria.vercel.app/) | A cinematic Colombo real-estate homepage with a scroll-scrubbed hero film | Next.js · GSAP · Lenis |
-| [SENCRIA](https://sencria-website.vercel.app/) | A studio website with a real-time WebGL hero that falls back gracefully on low-end devices | Next.js · Three.js · GSAP |
+| [SENCRIA](https://sencria-website.vercel.app/) | My own software studio's website, with a real-time WebGL hero that falls back gracefully on low-end devices | Next.js · Three.js · GSAP |
 | [999 Lounge Wellawaya](https://999-lounge-wellawaya.vercel.app/) | A restaurant and private-events website with a searchable 36-dish menu and an event enquiry flow | HTML · CSS · JavaScript |
 
 ## Technical toolkit
