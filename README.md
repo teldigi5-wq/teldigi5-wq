@@ -167,15 +167,15 @@ ReliefMesh is a concept I designed to help Sri Lankan communities coordinate dis
 </p>
 
 <p align="center">
-  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=caf5e71c5636" alt="My contribution history over the past year" /></a>
+  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=6da2bc1ce326" alt="My contribution history over the past year" /></a>
 </p>
 
 <p align="center">
   <a name="profile-statistics" href="#profile-statistics"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/3-stats.svg?v=4cd2505d7a6b" alt="GitHub totals for stars, commits, pull requests, issues and repositories contributed to" /></a>
-  <a name="productive-hours" href="#productive-hours"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/4-productive-time.svg?v=9ab46ef8b28a" alt="Commits by hour of day in Colombo time" /></a>
+  <a name="productive-hours" href="#productive-hours"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/4-productive-time.svg?v=aa7e6c467407" alt="Commits by hour of day in Colombo time" /></a>
 </p>
 
 <p align="center">
-  <a name="commit-languages" href="#commit-languages"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/2-most-commit-language.svg?v=26838031e228" alt="Languages by share of commits" /></a>
+  <a name="commit-languages" href="#commit-languages"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/2-most-commit-language.svg?v=af02b2b49f7a" alt="Languages by share of commits" /></a>
   <a name="repository-languages" href="#repository-languages"><img width="348" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/1-repos-per-language.svg?v=6a9ae3742029" alt="Languages by share of repositories, with percentages" /></a>
 </p>
