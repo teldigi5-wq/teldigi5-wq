@@ -11,6 +11,8 @@
 <img src="https://img.shields.io/badge/Open_to-Remote_backend_%26_platform_roles-16A34A?style=flat-square" alt="Open to remote backend and platform roles" />
 <img src="https://img.shields.io/badge/Based_in-Colombo%2C_Sri_Lanka_(UTC%2B5%3A30)-334155?style=flat-square" alt="Based in Colombo, Sri Lanka" />
 
+<a href="https://hub.xerj.org/contributors/teldigi5-wq"><img src="https://hub.xerj.org/contributors/teldigi5-wq/badge.svg" alt="XERJ Corpus Hub contributor" /></a>
+
 </div>
 
 ### Hi, I'm Poojana Kaveesh Sellahewa: backend and platform engineer
