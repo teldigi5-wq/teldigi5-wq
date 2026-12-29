@@ -169,7 +169,7 @@ ReliefMesh is a concept I designed to help Sri Lankan communities coordinate dis
 </p>
 
 <p align="center">
-  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=d04fb587d5f6" alt="My contribution history over the past year" /></a>
+  <a name="contribution-history" href="#contribution-history"><img width="700" src="https://raw.githubusercontent.com/teldigi5-wq/teldigi5-wq/main/profile-summary-card-output/github_dark/0-profile-details.svg?v=f151245a8e87" alt="My contribution history over the past year" /></a>
 </p>
 
 <p align="center">
